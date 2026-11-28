@@ -25,3 +25,11 @@ select *
 from cinema
 where id%2=1 and description !='boring'
 order by rating desc;
+
+
+-- Q4. Find Customer Referee
+
+Select name
+from Customer
+where referee_id !=2
+or referee_id is null;
