@@ -75,3 +75,34 @@ var romanToInt = function(s) {
 
     return total;
 };
+
+// Project: Split the Bill (Tutorial)
+
+// Split a restaurant bill. All amounts are integer cents.
+
+/** Return the subtotal plus a percent% tip, rounded half up to the cent. */
+function applyTip(subtotalCents, percent) {
+  // throw new Error("not implemented");
+  const tip = Math.round(subtotalCents*percent/100);
+  return subtotalCents + tip;
+}
+
+/** Split the total into one share per person. */
+function splitEvenly(totalCents, people) {
+    const base = Math.floor(totalCents / people);
+    const remainder = totalCents % people;
+
+    const shares = [];
+
+    for (let i = 0; i < people; i++) {
+        if (i < remainder) {
+            shares.push(base + 1);
+        } else {
+            shares.push(base);
+        }
+    }
+
+    return shares;
+}
+
+module.exports = { applyTip, splitEvenly };
