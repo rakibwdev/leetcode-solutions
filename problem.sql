@@ -33,3 +33,14 @@ Select name
 from Customer
 where referee_id !=2
 or referee_id is null;
+
+
+
+-- Filtering & Aggregation
+-- Q1. Customer Placing the Largest Number of Orders
+
+select customer_number
+from orders
+group by customer_number
+order by count(order_number) desc
+limit 1;
