@@ -37,6 +37,7 @@ or referee_id is null;
 
 
 -- Filtering & Aggregation
+
 -- Q1. Customer Placing the Largest Number of Orders
 
 select customer_number
@@ -44,3 +45,10 @@ from orders
 group by customer_number
 order by count(order_number) desc
 limit 1;
+
+-- Q2. Classes With at Least 5 Students
+
+select class
+from Courses
+group by class
+having count(student)>=5;
