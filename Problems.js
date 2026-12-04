@@ -107,6 +107,8 @@ function splitEvenly(totalCents, people) {
 
 module.exports = { applyTip, splitEvenly };
 
+// arithmetic-basic-reasoning
+
 // Q1. Can Make Arithmetic Progression From Sequence
 
 var canMakeArithmeticProgression = function(arr) {
@@ -118,4 +120,22 @@ var canMakeArithmeticProgression = function(arr) {
         }
     }
     return true;
+};
+
+// Q2. Find the Pivot Integer
+
+var pivotInteger = function(n) {
+
+  const total = (n * (n + 1)) / 2;
+  
+  for (let x = 1; x <= n; x++) {
+
+    const leftSum = (x * (x + 1)) / 2;
+    const rightSum = total - (x * (x - 1)) / 2;
+
+    if (leftSum === rightSum) {
+      return x;
+    }
+}
+return -1;
 };
