@@ -98,3 +98,31 @@ class Solution {
         return $original === $reversed;
     }
 }
+
+// 20. Valid Parentheses
+
+class Solution {
+
+    function isValid($s) {
+        $stack = [];
+        $pairs = [
+            ')' => '(',
+            '}' => '{',
+            ']' => '['
+        ];
+        
+        for ($i=0; $i<strlen($s); $i++){
+            $char = $s[$i];
+            if (isset($pairs[$char])) {
+                $topElement = array_pop($stack);
+                if ($topElement !== $pairs[$char]) {
+                    return false;
+                }
+            } else {
+                array_push($stack, $char);
+            }
+
+        }
+        return empty($stack);
+    }
+}
