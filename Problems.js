@@ -202,3 +202,37 @@ var mergeTwoLists = function(list1, list2) {
 
     return dummy.next;
 };
+
+// 5. Longest Palindromic Substring
+
+var longestPalindrome = function(s) {
+    let result = "";
+
+    function expand(left, right) {
+        while (
+            left >= 0 &&
+            right < s.length &&
+            s[left] === s[right]
+        ) {
+            left--;
+            right++;
+        }
+
+        return s.slice(left + 1, right);
+    }
+
+    for (let i = 0; i < s.length; i++) {
+        let odd = expand(i, i);
+        let even = expand(i, i + 1);
+
+        if (odd.length > result.length) {
+            result = odd;
+        }
+
+        if (even.length > result.length) {
+            result = even;
+        }
+    }
+
+    return result;
+};
