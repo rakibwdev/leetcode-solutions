@@ -266,3 +266,39 @@ var maxArea = function(height) {
     return maxWater;
 };
 
+
+// 8. String to Integer (atoi)
+
+var myAtoi = function(s) {
+    let i = 0;
+    let sign = 1;
+    let result = 0;
+
+    const MIN = -(2 ** 31);
+    const MAX = 2 ** 31 - 1;
+
+    while (i < s.length && s[i] === " ") {
+        i++;
+    }
+
+    if (s[i] === "-") {
+        sign = -1;
+        i++;
+    } else if (s[i] === "+") {
+        i++;
+    }
+
+    while (i < s.length && s[i] >= "0" && s[i] <= "9") {
+        let digit = s[i] - "0";
+
+        if (result > Math.floor(MAX / 10) ||
+            (result === Math.floor(MAX / 10) && digit > MAX % 10)) {
+            return sign === 1 ? MAX : MIN;
+        }
+
+        result = result * 10 + digit;
+        i++;
+    }
+
+    return result * sign;
+};
