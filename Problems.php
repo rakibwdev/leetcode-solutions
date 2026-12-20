@@ -180,3 +180,52 @@ class Solution {
         return $rev;
     }
 }
+
+// 4139. Longest Subsequence With Prime Differences I
+
+class Solution {
+
+    function isPrime($num) {
+
+        if ($num < 2) {
+            return false;
+        }
+
+        for ($i = 2; $i * $i <= $num; $i++) {
+            if ($num % $i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function longestGoodSubsequence($nums) {
+
+        $n = count($nums);
+
+        $dp = array_fill(0, $n, 1);
+
+        $answer = 1;
+
+        for ($i = 0; $i < $n; $i++) {
+
+            for ($j = 0; $j < $i; $j++) {
+
+                $difference = $i - $j;
+
+                if ($this->isPrime($difference)) {
+
+                    $dp[$i] = max(
+                        $dp[$i],
+                        $dp[$j] + 1
+                    );
+                }
+            }
+
+            $answer = max($answer, $dp[$i]);
+        }
+
+        return $answer;
+    }
+}
