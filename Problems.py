@@ -9,3 +9,11 @@ def createDataframe(student_data: List[List[int]]) -> pd.DataFrame:
     )
 
     return df
+
+
+# 2878. Get the Size of a DataFrame
+
+import pandas as pd
+
+def getDataframeSize(players: pd.DataFrame) -> List[int]:
+    return [players.shape[0], players.shape[1]]
