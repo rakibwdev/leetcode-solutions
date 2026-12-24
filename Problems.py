@@ -17,3 +17,11 @@ import pandas as pd
 
 def getDataframeSize(players: pd.DataFrame) -> List[int]:
     return [players.shape[0], players.shape[1]]
+
+
+# 2879. Display the First Three Rows
+
+import pandas as pd
+
+def selectFirstRows(employees: pd.DataFrame) -> pd.DataFrame:
+    return employees.head(3)
