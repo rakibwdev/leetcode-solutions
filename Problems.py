@@ -50,3 +50,10 @@ import pandas as pd
 def dropDuplicateEmails(customers: pd.DataFrame) -> pd.DataFrame:
     customers = customers.drop_duplicates(subset=['email'])
     return customers
+
+# 2883. Drop Missing Data
+
+import pandas as pd
+
+def dropMissingData(students: pd.DataFrame) -> pd.DataFrame:
+    
