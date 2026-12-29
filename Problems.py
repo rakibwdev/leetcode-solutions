@@ -58,3 +58,12 @@ import pandas as pd
 def dropMissingData(students: pd.DataFrame) -> pd.DataFrame:
     students = students.dropna(subset=['name'])
     return students
+
+# 2884. Modify Columns
+
+import pandas as pd
+
+def modifySalaryColumn(employees: pd.DataFrame) -> pd.DataFrame:
+    employees["salary"] = employees["salary"] * 2
+
+    return employees
