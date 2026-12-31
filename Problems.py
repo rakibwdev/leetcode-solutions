@@ -67,3 +67,11 @@ def modifySalaryColumn(employees: pd.DataFrame) -> pd.DataFrame:
     employees["salary"] = employees["salary"] * 2
 
     return employees
+
+# 2886. Change Data Type
+
+import pandas as pd
+
+def changeDatatype(students: pd.DataFrame) -> pd.DataFrame:
+    students["grade"] = students["grade"].astype(int)
+    return students
