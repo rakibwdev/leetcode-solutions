@@ -68,10 +68,24 @@ def modifySalaryColumn(employees: pd.DataFrame) -> pd.DataFrame:
 
     return employees
 
+# 2885. Rename Columns
+
+import pandas as pd
+
+def renameColumns(students: pd.DataFrame) -> pd.DataFrame:
+    students = students.rename(
+        columns={
+            "id": "student_id",
+            "first": "first_name",
+            "last": "last_name",
+            "age": "age_in_years"
+        }
+    )
+    return students
+
 # 2886. Change Data Type
 
 import pandas as pd
 
 def changeDatatype(students: pd.DataFrame) -> pd.DataFrame:
     students["grade"] = students["grade"].astype(int)
-    return students
